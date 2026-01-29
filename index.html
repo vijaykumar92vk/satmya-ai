@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SATMYA Health | Diet Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="shortcut icon" href="icon.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- Premium Sticky Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <!-- Brand -->
+            <div class="brand-container" onclick="app.navigate('home')">
+                <span class="brand-icon">🥗</span>
+                <span class="brand-text" id="app-name">SATMYA</span>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav">
+                <a href="#" class="nav-item" data-target="landing" id="nav-home">Home</a>
+                <a href="#" class="nav-item" data-target="assessment" id="nav-assess">Assessment</a>
+                <a href="#" class="nav-item" data-target="report" id="nav-report">Health Report</a>
+                <a href="#" class="nav-item" data-target="diet-plan" id="nav-diet">Diet Plan</a>
+                <a href="#" class="nav-item" data-target="diet-plan" id="nav-avoid" data-scroll="avoid-title">Avoid
+                    List</a>
+                <a href="#" class="nav-item" data-target="checker" id="nav-compat">Compat Checker</a>
+            </nav>
+
+            <!-- Actions (Right Side) -->
+            <div class="nav-actions">
+                <!-- Language Dropdown -->
+                <div class="lang-dropdown-container">
+                    <span class="lang-icon">🌐</span>
+                    <select id="lang-switch" class="lang-select">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                        <option value="ta">தமிழ்</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="ml">മലയാളം</option>
+                    </select>
+                </div>
+
+                <!-- Profile Menu (Desktop) -->
+                <div class="profile-menu-container" id="profile-trigger" style="display:none">
+                    <div class="avatar-circle" onclick="app.toggleProfile()">
+                        👤
+                    </div>
+                    <!-- Dropdown -->
+                    <div class="profile-dropdown" id="profile-dropdown">
+                        <div class="profile-header">
+                            <strong id="user-name-disp">User</strong>
+                            <small id="user-goal-disp">Health</small>
+                        </div>
+                        <a href="#" onclick="app.navigate('profile')" id="prof-edit">Edit Profile</a>
+                        <a href="#" onclick="app.logout()" id="nav-logout" style="color:var(--danger)">Logout</a>
+                    </div>
+                </div>
+
+                <!-- Login Btn (If not logged in) -->
+                <button id="nav-login-btn" class="btn-sm" onclick="app.navigate('login')">Login</button>
+
+                <!-- Hamburger (Mobile) -->
+                <button class="hamburger" id="hamburger" onclick="app.toggleMenu()">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar Drawer -->
+    <div class="mobile-drawer-overlay" id="drawer-overlay" onclick="app.closeMenu()"></div>
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <span class="brand-text" style="color:var(--surface);">SATMYA</span>
+            <button class="close-drawer" onclick="app.closeMenu()">✕</button>
+        </div>
+        <div class="drawer-content">
+            <div id="mobile-profile-sec"
+                style="display:none; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:1px solid rgba(255,255,255,0.1)">
+                <div style="display:flex; align-items:center; gap:10px; color:white">
+                    <div class="avatar-circle" style="background:white; color:var(--primary)">👤</div>
+                    <div>
+                        <div style="font-weight:600" id="mob-user-name">User</div>
+                        <div style="font-size:0.8rem; opacity:0.8" id="mob-user-goal">Health</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#" class="drawer-item" data-target="landing" id="mob-home">Home</a>
+            <a href="#" class="drawer-item" data-target="assessment" id="mob-assess">Assessment</a>
+            <a href="#" class="drawer-item" data-target="report" id="mob-report">Health Report</a>
+            <a href="#" class="drawer-item" data-target="diet-plan" id="mob-diet">Diet Plan</a>
+            <a href="#" class="drawer-item" data-target="diet-plan" id="mob-avoid" data-scroll="avoid-title">Avoid
+                List</a>
+            <a href="#" class="drawer-item" data-target="checker" id="mob-compat">Compatibility Checker</a>
+            <a href="#" class="drawer-item" data-target="profile" id="mob-profile">Profile</a>
+
+            <div style="margin-top:auto; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.1)">
+                <a href="#" class="drawer-item" onclick="app.logout()" id="mob-logout" style="color:#ffcccb">Logout</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" style="padding-top: 1rem;">
+
+        <!-- LOGIN -->
+        <section id="login" class="active login-container">
+            <h1 id="brand-title">SATMYA</h1>
+            <p id="login-sub" class="text-sm">Sign in to get your personal diet plan</p>
+            <div class="card mt-2">
+                <button class="btn google-btn mb-2" onclick="app.login()">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="18">
+                    <span id="txt-google">Continue with Google</span>
+                </button>
+                <div class="or-divider" style="margin:1rem 0">OR</div>
+                <div style="text-align:left">
+                    <label class="label" id="lbl-email">Email</label>
+                    <input type="email" class="input-field" value="demo@satmya.app" readonly>
+                    <label class="label" id="lbl-pass">Password</label>
+                    <input type="password" class="input-field" value="Demo@123" readonly>
+                </div>
+                <button class="btn" onclick="app.login()" id="btn-login">Login</button>
+            </div>
+        </section>
+
+        <!-- LANDING -->
+        <section id="landing">
+            <div class="text-center mb-2">
+                <h2 id="land-title" style="font-size: 1.6rem;">Personalized Health Diet Plan</h2>
+                <p id="land-sub" class="text-sm mt-2">Answer 10 simple questions and get a diet plan made for you.</p>
+            </div>
+            <button class="btn mb-2" onclick="app.startAssessment()" id="btn-start">Start Assessment</button>
+            <button class="btn btn-sec mb-2" onclick="app.demoPlan()" id="btn-demo">See Demo Diet Plan</button>
+            <div class="card mt-2" style="background:var(--primary-light); border:none">
+                <h3 style="font-size:1rem; margin-bottom:10px">✨ <span id="ft-report">Health Report</span></h3>
+                <h3 style="font-size:1rem; margin-bottom:10px">🥗 <span id="ft-diet">Diet Plan + Ingredients</span></h3>
+                <h3 style="font-size:1rem;">🚫 <span id="ft-avoid">Foods to Avoid</span></h3>
+            </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile">
+            <h2 id="prof-title" class="mb-2">Your Profile</h2>
+            <p id="prof-sub" class="text-sm mb-2">This helps us generate a plan that suits your routine.</p>
+            <div class="card">
+                <label class="label" id="lbl-name">Name</label>
+                <input type="text" id="inp-name" class="input-field">
+                <div style="display:flex; gap:10px">
+                    <div style="flex:1">
+                        <label class="label" id="lbl-age">Age</label>
+                        <input type="number" id="inp-age" class="input-field">
+                    </div>
+                    <div style="flex:1">
+                        <label class="label" id="lbl-weight">Weight (kg)</label>
+                        <input type="number" id="inp-weight" class="input-field">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px">
+                    <div style="flex:1">
+                        <label class="label" id="lbl-height">Height (cm)</label>
+                        <input type="number" id="inp-height" class="input-field">
+                    </div>
+                </div>
+                <button class="btn mt-2" onclick="app.submitProfile()" id="btn-next">Next</button>
+            </div>
+        </section>
+
+        <!-- ASSESSMENT -->
+        <section id="assessment">
+            <div class="question-progress" id="quiz-progress">Question 1 of 10</div>
+            <h2 id="q-text" class="text-center mb-2" style="font-size: 1.3rem;">...</h2>
+            <div id="options-list"></div>
+        </section>
+
+        <!-- REPORT -->
+        <section id="report">
+            <h2 id="rep-title" class="mb-2">Your Health Summary</h2>
+            <div class="report-grid">
+                <div class="stat-card">
+                    <small id="lbl-digest">Digestion</small>
+                    <span class="stat-val" id="val-digest">Good</span>
+                </div>
+                <div class="stat-card">
+                    <small id="lbl-hydrate">Hydration</small>
+                    <span class="stat-val" id="val-hydrate">Low</span>
+                </div>
+                <div class="stat-card">
+                    <small id="lbl-energy">Energy</small>
+                    <span class="stat-val" id="val-energy">Fair</span>
+                </div>
+                <div class="stat-card">
+                    <small id="lbl-sleep">Sleep</small>
+                    <span class="stat-val" id="val-sleep">Poor</span>
+                </div>
+            </div>
+            <div class="card" style="border-left: 4px solid var(--primary);">
+                <p id="bmi-text" class="stat-val" style="color:var(--text-main)">BMI</p>
+            </div>
+            <h3 id="tips-title" class="mb-2">Top 3 Tips for You</h3>
+            <div id="tips-container"></div>
+            <button class="btn mt-2" onclick="app.generatePlan()" id="btn-gen-plan">Generate My Diet Plan</button>
+        </section>
+
+        <!-- DIET PLAN (Ingredients + Avoid included here for simplicity) -->
+        <section id="diet-plan">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem">
+                <h2 id="plan-title">Your Diet Plan</h2>
+                <button onclick="app.showCheck()"
+                    style="background:none; border:none; color:var(--accent); font-size:0.9rem;">Check 🛠️</button>
+            </div>
+            <div id="meals-container"></div>
+
+            <!-- Grocery -->
+            <div class="card">
+                <h3 style="font-size:1.1rem; margin-bottom:10px" id="groc-title">Grocery List</h3>
+                <ul id="grocery-list" style="padding-left:1.2rem; font-size:0.9rem; color:var(--text-main)"></ul>
+            </div>
+
+            <!-- Avoid -->
+            <div class="card" style="border-color: var(--danger);">
+                <h3 style="color:var(--danger); font-size:1.1rem; margin-bottom:10px" id="avoid-title">Foods to Avoid
+                </h3>
+                <div id="avoid-list"></div>
+            </div>
+            <button class="btn btn-sec mt-2" onclick="app.reset()" id="btn-start-over">Start Over</button>
+        </section>
+
+        <!-- CHECKER -->
+        <section id="checker">
+            <h2 id="check-title" class="mb-2">Food Compatibility</h2>
+            <div class="card">
+                <input type="text" id="check-input" class="input-field">
+                <button class="btn" onclick="app.checkCombo()" id="btn-check">Check</button>
+                <div id="check-result" class="mt-2"></div>
+            </div>
+            <button class="btn btn-sec" onclick="app.backToPlan()" id="btn-back-Plan">Back to Plan</button>
+        </section>
+
+        <!-- TOAST NOTIFICATION -->
+        <div id="toast" class="toast">Message</div>
+
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

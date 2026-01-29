@@ -1,0 +1,22 @@
+export const viruddhaRules = [
+    { keywords: ["banana", "milk"], reason: "Causes heaviness, toxins (ama), and digestive issues.", effect: "Post-digestive toxicity", alternative: "Eat banana separately, wait 30 mins." },
+    { keywords: ["fish", "milk"], reason: "Potency mismatch (cool milk vs heating fish), leads to blood impurity.", effect: "Skin diseases, allergies", alternative: "Avoid this combination entirely." },
+    { keywords: ["honey", "ghee", "equal"], reason: "Equal quantity by weight becomes toxic (Visa).", effect: "Severe toxicity", alternative: "Mix in 2:1 ratio by weight." },
+    { keywords: ["yogurt", "fruit"], reason: "Changes gut flora, causes congestion.", effect: "Metabolic imbalance", alternative: "Eat fruit alone." },
+    { keywords: ["melon", "milk"], reason: "Melon digests fast, milk slow. Curdles in stomach.", effect: "Sour stomach, gas", alternative: "Eat melon alone." },
+    { keywords: ["lemon", "milk"], reason: "Acid curdles milk causing indigestion.", effect: "Toxins accumulation", alternative: "Use almond milk slightly acidified if needed." },
+    { keywords: ["egg", "milk"], reason: "Incompatible protein structures.", effect: "Digestive strain", alternative: "Eat strictly separately." },
+    { keywords: ["nightshade", "cheese"], reason: "Increases inflammation (dosha imbalance).", effect: "Joint pain, stiffness", alternative: "Use zucchini with cheese instead." },
+    { keywords: ["honey", "hot"], reason: "Heated honey produces clogging toxins (ama).", effect: "Clogs channels", alternative: "Use raw honey in lukewarm water." },
+    { keywords: ["curd", "night"], reason: "Curd at night blocks channels (srotas).", effect: "Sinus congestion, weight gain", alternative: "Buttermilk at lunch." },
+    { keywords: ["radish", "milk"], reason: "Incompatible potency.", effect: "Skin disorders", alternative: "Avoid combination." },
+    { keywords: ["spinach", "sesame"], reason: "Can lead to diarrhea.", effect: "Digestive upset", alternative: "Cook spinach with cumin." },
+    { keywords: ["meat", "milk"], reason: "Opposing qualities create toxins.", effect: "Skin issues, dullness", alternative: "Avoid combination." },
+    { keywords: ["alcohol", "milk"], reason: "Opposing potencies (stimulant vs depressant/cooling).", effect: "Mental agitation", alternative: "Never combine." },
+    { keywords: ["tea", "garlic"], reason: "Conflicting potency and taste.", effect: "Bleeding tendency", alternative: "Avoid combination." },
+    { keywords: ["pomegranate", "grapefruit"], reason: "Conflicting acidity and functional effect.", effect: "Acid reflux", alternative: "Eat separately." },
+    { keywords: ["potato", "milk"], reason: "Starch and milk protein conflict.", effect: "Gas, bloating", alternative: "Mashed potato with oil/butter only." },
+    { keywords: ["tomato", "cucumber"], reason: "Different digestion times (though often in salad).", effect: "Gas, bloating", alternative: "Lemon dressing helps digestion." },
+    { keywords: ["cold water", "ghee"], reason: "Solidifies fat in digestive tract.", effect: "Digestive blockage", alternative: "Luke warm water." },
+    { keywords: ["chicken", "curd"], reason: "Both heavy and heating, causes inflammation.", effect: "Acne, rashes", alternative: "Marinate with lemon instead." }
+];
